@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Habit Results</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='habit_results.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>🌼 Your Daily Habit Summary</h1>
+    <p class="subtitle">Great job! Here’s how you did today 💪</p>
+
+    <div class="results-grid">
+      <div class="result-card water">
+        <div class="icon">💧</div>
+        <h3>Water Intake</h3>
+        <p>{{ water }} ml</p>
+        <p class="streak">🔥 {{ streaks.water }}-day streak</p>
+      </div>
+
+      <div class="result-card sleep">
+        <div class="icon">😴</div>
+        <h3>Sleep</h3>
+        <p>{{ sleep }} hrs</p>
+        <p class="streak">🌙 {{ streaks.sleep }}-day streak</p>
+      </div>
+
+      <div class="result-card exercise">
+        <div class="icon">🏃‍♀️</div>
+        <h3>Exercise</h3>
+        <p>{{ exercise }} mins</p>
+        <p class="streak">💥 {{ streaks.exercise }}-day streak</p>
+      </div>
+
+      <div class="result-card sugar">
+        <div class="icon">🍭</div>
+        <h3>Sugar Intake</h3>
+        <p>{{ sugar }} items</p>
+        <p class="streak">🍬 {{ streaks.sugar }}-day streak</p>
+      </div>
+    </div>
+
+    {% if tips %}
+    <div class="tips-section">
+      <h2>💡 Health Tips for You</h2>
+      <ul>
+        {% for tip in tips %}
+        <li>{{ tip }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    <div class="back-link">
+      <a href="{{ url_for('dashboard') }}">⬅ Back to Dashboard</a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+body {
+  background-color: #f5e7d0; /* warm beige */
+  font-family: "Poppins", sans-serif;
+  color: #333;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  text-align: center;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+}
+
+h1 {
+  font-size: 2.8rem;
+  color: #4b3b2a;
+  letter-spacing: 1px;
+}
+
+.button-row {
+  display: flex;
+  gap: 4rem;
+}
+
+.btn {
+  background-color: white;
+  border: none;
+  border-radius: 35px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #4b3b2a;
+  width: 240px;         /* bigger width */
+  height: 200px;        /* bigger height */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  transition: transform 0.25s ease, background-color 0.3s ease;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+  background-color: #fff6ea;
+}
+
+.meal {
+  border: 3px solid #a07c52;
+}
+
+.habit {
+  border: 3px solid #6d9773;
+}
+
+.accents {
+  display: flex;
+  gap: 2rem;
+  font-size: 2rem;
+}

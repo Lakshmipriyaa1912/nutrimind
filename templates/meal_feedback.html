@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Meal Feedback</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8f1e4; /* warm beige */
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 2rem;
+      width: 500px;
+      max-width: 90%;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 1rem;
+      color: #444;
+    }
+    p {
+      font-size: 1.1rem;
+      margin: 1rem 0;
+    }
+    .alt {
+      margin-top: 1rem;
+      padding: 1rem;
+      background: #fdf5e6;
+      border: 1px solid #e2c275;
+      border-radius: 10px;
+    }
+    a {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 0.6rem 1.2rem;
+      background: #d4a017;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+    a:hover {
+      background: #b8860b;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Meal Feedback</h2>
+
+    <p>You gave feedback: <strong>{{ feedback }}</strong> for <em>{{ recipe }}</em></p>
+
+    {% if alternate %}
+      <div class="alt">
+        <p>Since you disliked it, here’s a suggested alternate:</p>
+        <p><strong>{{ alternate.recipe }}</strong> ({{ alternate.calories }} kcal)</p>
+      </div>
+    {% endif %}
+
+    <a href="{{ url_for('dashboard', username=username) }}">⬅ Back to Dashboard</a>
+  </div>
+</body>
+</html>

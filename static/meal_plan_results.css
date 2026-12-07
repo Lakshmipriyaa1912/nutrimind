@@ -1,0 +1,95 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f5e6d3; /* warm beige */
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 20px;
+  text-align: center;
+}
+
+h1 {
+  color: #444;
+  margin-bottom: 30px;
+}
+
+.meals {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.meal-card {
+  background: #fff8f0;
+  border-radius: 16px;
+  padding: 20px;
+  width: 260px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.meal-card h2 {
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.recipe {
+  font-size: 1.1em;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.calories {
+  color: #777;
+  margin: 10px 0;
+}
+
+.feedback-form {
+  display: flex;
+  justify-content: space-between;
+}
+
+.btn {
+  flex: 1;
+  margin: 3px;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9em;
+}
+
+.like { background: #a8e6cf; }
+.dislike { background: #ff8b94; }
+.skip { background: #ffd3b6; }
+
+.alternate {
+  margin-top: 30px;
+  padding: 15px;
+  background: #fff;
+  border-left: 4px solid #f39c12;
+  border-radius: 8px;
+}
+
+.profile {
+  margin-top: 30px;
+  text-align: left;
+  background: #fafafa;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.back-link {
+  margin-top: 20px;
+}
+
+.back-link a {
+  text-decoration: none;
+  color: #b8860b;
+  font-weight: bold;
+}

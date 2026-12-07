@@ -1,0 +1,128 @@
+/* Background */
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background-color: #ffe5d4; /* light peach */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Emoji vegetable edges */
+.veg-edge {
+  position: absolute;
+  font-size: 1.2rem;
+  opacity: 0.25;
+  pointer-events: none;
+  letter-spacing: 0.6rem;
+}
+.veg-edge.top { top: 10px; width: 100%; text-align: center; }
+.veg-edge.bottom { bottom: 10px; width: 100%; text-align: center; }
+.veg-edge.left { left: 10px; top: 50%; transform: translateY(-50%) rotate(-90deg); }
+.veg-edge.right { right: 10px; top: 50%; transform: translateY(-50%) rotate(90deg); }
+
+/* Login card */
+.login-box {
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  width: 320px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+h1 {
+  margin-bottom: 20px;
+  font-size: 1.6rem;
+  color: #333;
+}
+
+/* Input fields */
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 1rem;
+}
+input:focus {
+  outline: none;
+  border-color: #ff9966;
+  box-shadow: 0 0 5px rgba(255,153,102,0.4);
+}
+
+/* Login button */
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #ff9966, #ff5e62);
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+button:hover {
+  background: linear-gradient(135deg, #ff5e62, #ff9966);
+}
+
+/* Support links */
+.support-text {
+  margin-top: 15px;
+  font-size: 0.85rem;
+  color: #666;
+}
+.support-text a {
+  color: #ff5e62;
+  text-decoration: none;
+}
+.support-text a:hover {
+  text-decoration: underline;
+}
+
+/* Error */
+.error {
+  margin-top: 15px;
+  color: red;
+  font-size: 0.9rem;
+}
+/* Add below your existing CSS */
+.subtitle {
+  color: #555;
+  font-size: 0.95rem;
+  margin-bottom: 1.2rem;
+}
+
+.login-box input {
+  margin-bottom: 1rem;
+}
+
+.success {
+  color: #28a745;
+  font-size: 0.9rem;
+}
+
+.error {
+  color: #e74c3c;
+  font-size: 0.9rem;
+}
+
+.switch {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+.switch a {
+  color: #ff6f61;
+  text-decoration: none;
+}
+
+.switch a:hover {
+  text-decoration: underline;
+}

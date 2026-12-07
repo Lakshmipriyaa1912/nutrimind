@@ -1,0 +1,110 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #eee6d9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.container {
+  background: #fffaf3;
+  padding: 40px 30px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  width: 400px;
+  text-align: center;
+}
+
+h1 {
+  font-size: 26px;
+  color: #4e342e;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 15px;
+  color: #6d4c41;
+  margin-bottom: 25px;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.08);
+  padding: 15px;
+  margin-bottom: 18px;
+  text-align: left;
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+.icon {
+  font-size: 28px;
+  display: inline-block;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+label {
+  font-weight: 600;
+  font-size: 15px;
+  color: #4e342e;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+input {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  border: 1px solid #d7ccc8;
+  border-radius: 10px;
+  font-size: 14px;
+  background: #fff8e1;
+  color: #4e342e;
+}
+
+input:focus {
+  outline: none;
+  border-color: #ffb300;
+  background: #fffde7;
+}
+
+.submit-btn {
+  background: linear-gradient(135deg, #ffb300, #ff9800);
+  border: none;
+  color: #fff;
+  padding: 14px 0;
+  width: 100%;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: all 0.2s ease-in-out;
+}
+
+.submit-btn:hover {
+  background: linear-gradient(135deg, #ff9800, #f57c00);
+  transform: translateY(-2px);
+}
+
+.back-link {
+  margin-top: 20px;
+}
+
+.back-link a {
+  text-decoration: none;
+  color: #8d6e63;
+  font-weight: 600;
+}
+
+.back-link a:hover {
+  color: #ff9800;
+}

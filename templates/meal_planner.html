@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Meal Planner Input</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='meal_planner.css') }}">
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>🥗 Meal Planner</h1>
+      <p class="subtitle">Fill out your details to get a personalized meal plan</p>
+      
+      <form action="/meal-planner" method="POST">
+        <label for="age">Age</label>
+        <input type="number" id="age" name="age" required>
+
+        <label for="gender">Gender (M/F)</label>
+        <input type="text" id="gender" name="gender" required>
+
+        <label for="height">Height (cm)</label>
+        <input type="number" id="height" name="height" required>
+
+        <label for="weight">Weight (kg)</label>
+        <input type="number" id="weight" name="weight" required>
+
+        <label for="calories">Daily Calorie Target</label>
+        <input type="number" id="calories" name="calories" required>
+
+        <label for="conditions">Health Conditions (comma separated)</label>
+        <input type="text" id="conditions" name="conditions">
+
+        <label for="vegetarian">Vegetarian? (yes/no)</label>
+        <input type="text" id="vegetarian" name="vegetarian" required>
+
+        <label for="allergies">Allergies (comma separated)</label>
+        <input type="text" id="allergies" name="allergies">
+
+        <button type="submit">Get My Meal Plan</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

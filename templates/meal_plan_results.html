@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Meal Plan Results</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='meal_plan_results.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>🍽️ Your Personalized Meal Plan</h1>
+
+    <div class="meals">
+      {% for meal_type, meal in plan.items() %}
+      <div class="meal-card">
+        <h2>{{ meal_type }}</h2>
+        <p class="recipe">{{ meal.recipe }}</p>
+        <p class="calories">{{ meal.calories }} kcal</p>
+
+        <form action="{{ url_for('meal_feedback') }}" method="POST" class="feedback-form">
+          <input type="hidden" name="meal_type" value="{{ meal_type }}">
+          <input type="hidden" name="recipe" value="{{ meal.recipe }}">
+
+          <button type="submit" name="feedback" value="like" class="btn like">👍 Like</button>
+          <button type="submit" name="feedback" value="dislike" class="btn dislike">👎 Dislike</button>
+          <button type="submit" name="feedback" value="skip" class="btn skip">⏭️ Skip</button>
+        </form>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% if feedback == "dislike" and alt %}
+    <div class="alternate">
+      <h3>💡 Suggested Alternate for {{ meal_type }}:</h3>
+      <p>{{ alt.recipe }} ({{ alt.calories }} kcal)</p>
+      <form method="POST" action="{{ url_for('accept_alternate') }}">
+        <input type="hidden" name="meal_type" value="{{ meal_type }}">
+        <input type="hidden" name="recipe" value="{{ alt.recipe }}">
+        <input type="hidden" name="calories" value="{{ alt.calories }}">
+      </form>
+    </div>
+    {% endif %}
+
+    <div class="back-link">
+      <a href="{{ url_for('dashboard') }}">⬅ Back to Dashboard</a>
+    </div>
+  </div>
+</body>
+</html>

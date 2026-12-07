@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Wellness Hub Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Welcome to Your Wellness Hub ✨</h1>
+
+    <div class="button-row">
+      <a href="{{ url_for('meal_planner') }}" class="btn meal">
+        🥗 <br> Meal Planner
+      </a>
+      <a href="{{ url_for('habit_tracking') }}" class="btn habit">
+        ☑️ <br> Habit Tracking
+      </a>
+    </div>
+
+    <div class="accents">
+      <span>🌱</span>
+      <span>🌞</span>
+      <span>🍎</span>
+      <span>🧘‍♂️</span>
+    </div>
+  </div>
+</body>
+</html>

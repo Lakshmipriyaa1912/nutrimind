@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Daily Habit Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='habit_tracking.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>🌿 Daily Habit Tracker</h1>
+    <p class="subtitle">Track your daily wellness habits and stay consistent!</p>
+
+    <form method="POST" action="{{ url_for('habit_tracking') }}">
+      <!-- Water Intake -->
+      <div class="card">
+        <div class="icon">💧</div>
+        <label for="water">Water Intake (ml)</label>
+        <input type="number" id="water" name="water" placeholder="e.g., 2000" required>
+      </div>
+
+      <!-- Sleep Hours -->
+      <div class="card">
+        <div class="icon">😴</div>
+        <label for="sleep">Sleep Hours</label>
+        <input type="number" id="sleep" name="sleep" step="0.1" placeholder="e.g., 7.5" required>
+      </div>
+
+      <!-- Exercise -->
+      <div class="card">
+        <div class="icon">🏃‍♀️</div>
+        <label for="exercise">Exercise (minutes)</label>
+        <input type="number" id="exercise" name="exercise" placeholder="e.g., 30" required>
+      </div>
+
+      <!-- Sugar -->
+      <div class="card">
+        <div class="icon">🍭</div>
+        <label for="sugar">Sugary Items Eaten</label>
+        <input type="number" id="sugar" name="sugar" placeholder="e.g., 2" required>
+      </div>
+
+      <button type="submit" class="submit-btn">✅ Submit Habits</button>
+    </form>
+
+    <div class="back-link">
+      <a href="{{ url_for('dashboard') }}">⬅ Back to Dashboard</a>
+    </div>
+  </div>
+</body>
+</html>
