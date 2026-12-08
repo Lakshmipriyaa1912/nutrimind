@@ -2,12 +2,12 @@ import json
 import os
 import random
 
-import requests
+from google import genai
+from google.genai import types
 
 from core.recommender import filter_meals
 
-API_URL = "https://router.huggingface.co/v1/chat/completions"
-MODEL = "deepseek-ai/DeepSeek-V3.2-Exp:novita"
+MODEL = "gemini-3.7-flash"
 
 
 def _fallback_plan(meals):
@@ -40,24 +40,22 @@ def generate_meal_plan(user_input):
     The user profile is: {user_input}.
     1. Return valid JSON with keys: Breakfast, Lunch, Dinner.
     2. Each entry must include recipe, meal_type and calories only.
-    3. CRITICAL: Do not include any markdown e.g(```json , ```)
-    4. Output should be a json only.
+    3. Output should be JSON only, with no markdown.
     """
 
-    token = os.environ.get("HF_TOKEN")
-    if not token:
-        print("HF_TOKEN is not set - using random fallback plan")
+    key = os.environ.get("LLM_API_KEY")
+    if not key:
+        print("LLM_API_KEY is not set - using random fallback plan")
         return _fallback_plan(meals)
 
     try:
-        response = requests.post(
-            API_URL,
-            headers={"Authorization": f"Bearer {token}"},
-            json={"messages": [{"role": "user", "content": prompt}], "model": MODEL},
-            timeout=60,
-        ).json()
-        content = response["choices"][0]["message"]["content"]
-        return _parse_json(content)
+        client = genai.Client(api_key=key)
+        response = client.models.generate_content(
+            model=MODEL,
+            contents=prompt,
+            config=types.GenerateContentConfig(response_mime_type="application/json"),
+        )
+        return _parse_json(response.text)
     except Exception as e:
         print("LLM failed, using fallback:", e)
         return _fallback_plan(meals)
