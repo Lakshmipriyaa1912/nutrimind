@@ -105,7 +105,7 @@ def meal_planner():
             "weight": request.form.get("weight"),
             "calories": int(request.form.get("calories")),
             "conditions": request.form.get("conditions").split(","),
-            "vegetarian": request.form.get("vegetarian") == "yes",
+            "vegetarian": (request.form.get("vegetarian") or "").strip().lower() == "yes",
             "allergies": request.form.get("allergies").split(","),
         }
 
