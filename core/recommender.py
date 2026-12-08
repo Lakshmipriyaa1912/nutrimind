@@ -23,3 +23,20 @@ def filter_meals(user_input):
             continue
         filtered.append(meal)
     return filtered
+
+
+def suggest_alternate(meal_type, excluded_recipe, user_input=None):
+    if user_input:
+        pool = filter_meals(user_input)
+    else:
+        pool = indian_meals
+    alternatives = [
+        m for m in pool
+        if m["meal_type"] == meal_type and m["recipe"] != excluded_recipe
+    ]
+    return random.choice(alternatives) if alternatives else None
+
+
+def recommend_meal(meal_type="Breakfast"):
+    options = [m for m in indian_meals if m["meal_type"] == meal_type]
+    return random.choice(options) if options else None
